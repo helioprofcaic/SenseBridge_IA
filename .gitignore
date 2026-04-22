@@ -20,4 +20,4 @@ env/
 Thumbs.db
 
 # Model weights (opcional, se forem muito grandes)
-# b:/Dev/SeducTec_app/Olimpíada/Projeto_Abril_Ndiverge/projeto-ia-gestos-offline/model/**/*.bin
+# 
