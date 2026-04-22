@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reconhecimento de Gestos • Mentes em Código</title>
+    <link rel="stylesheet" href="../index.css">
+    <script src="../libs/tf.min.js"></script>
+    <script src="../libs/teachablemachine-image.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        
+        <h1 class="project-title">Reconhecimento Genérico</h1>
+        <p class="presentation-info">Mentes em Código: Inclusão que Inova</p>
+    </header>
+
+    <main class="card">
+        <div class="controls-group">
+            <div id="camera-selection" class="camera-source-selector">
+                <label class="radio-card" id="label-local">
+                    <input type="radio" name="cameraSource" value="local" onchange="handleUIChange()">
+                    Webcam Local / Virtual
+                </label>
+                <label class="radio-card active" id="label-droidcam">
+                    <input type="radio" name="cameraSource" value="droidcam" checked onchange="handleUIChange()">
+                    DroidCam IP
+                </label>
+                <label class="radio-card" id="label-bridge">
+                    <input type="radio" name="cameraSource" value="bridge" onchange="handleUIChange()">
+                    Smart Connect / Ponte
+                </label>
+            </div>
+
+            <div id="settings-area">
+                <div id="local-settings" style="display: none;">
+                    <p style="font-size: 0.9em; margin-bottom: 5px; color: var(--text-muted);">Selecione sua webcam ou câmera virtual:</p>
+                    <div style="display: flex; gap: 5px;">
+                        <select id="camera-select" style="flex: 1;"></select>
+                        <button type="button" onclick="refreshCameraList()" style="padding: 8px 15px;">↻</button>
+                    </div>
+                </div>
+                <div id="droidcam-settings">
+                    <p id="ip-label" style="font-size: 0.9em; margin-bottom: 5px; color: var(--text-muted);">IP do celular (App DroidCam):</p>
+                    <input type="text" id="droidcam-ip" placeholder="Ex: 192.168.0.2:4747">
+                </div>
+            </div>
+
+            <button type="button" id="start-recognition-button" onclick="startRecognition()">Ativar IA</button>
+        </div>
+
+        <div id="loading-message" style="display: none;">Inicializando sistemas...</div>
+
+        <div id="webcam-container"></div>
+        <div id="label-container"></div>
+    </main>
+
+    <footer class="footer">
+        <p><a href="/">← Voltar para o Dashboard</a></p>
+        <p class="school-info">Escola Professor Raldir Cavalcante Bastos</p>
+    </footer>
+</div>
+
+<script src="js/script.js"></script>
+<script>
+    function handleUIChange() {
+        const source = document.querySelector('input[name="cameraSource"]:checked').value;
+        const settings = document.getElementById('droidcam-settings');
+        const ipLabel = document.getElementById('ip-label');
+        const ipInput = document.getElementById('droidcam-ip');
+
+        document.getElementById('local-settings').style.display = source === 'local' ? 'block' : 'none';
+        settings.style.display = (source === 'droidcam' || source === 'bridge') ? 'block' : 'none';
+        
+        if (source === 'bridge') {
+            ipLabel.innerText = "Endereço da Ponte Local:";
+            ipInput.value = "localhost:5000";
+            ipInput.readOnly = true;
+        } else if (source === 'droidcam') {
+            ipLabel.innerText = "IP do celular (App DroidCam):";
+            if (ipInput.value === "localhost:5000") ipInput.value = "";
+            ipInput.readOnly = false;
+        }
+
+        document.getElementById('label-local').classList.toggle('active', source === 'local');
+        document.getElementById('label-droidcam').classList.toggle('active', source === 'droidcam');
+        document.getElementById('label-bridge').classList.toggle('active', source === 'bridge');
+    }
+    handleUIChange();
+</script>
+
+</body>
+</html>

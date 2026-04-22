@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treinamento • Mentes em Código</title>
+    <link rel="stylesheet" href="../index.css">
+    <link rel="stylesheet" href="css/capture.css">
+    <!-- Inclua a biblioteca JSZip para criar o arquivo .zip -->
+    <script src="../libs/jszip.min.js"></script>
+    <!-- Inclua a biblioteca do Teachable Machine -->
+    <script src="../libs/tf.min.js"></script>
+    <script src="../libs/teachablemachine-image.min.js"></script>
+    
+</head>
+<body>
+
+<div class="container">
+    <header>
+        
+        <h1 class="project-title">Painel de Treinamento</h1>
+        <p class="presentation-info">Mentes em Código: Inclusão que Inova</p>
+    </header>
+
+    <main class="card">
+        <div class="setup-controls" style="margin-top: 30px;">
+            <div class="camera-options camera-setup-panel">
+                <div class="camera-options-inner">
+                    <div id="camera-selection" class="camera-source-selector">
+                        <label class="radio-card" id="label-local">
+                            <input type="radio" name="cameraSource" value="local" onchange="toggleInputs()"> Webcam Local
+                        </label>
+                        <label class="radio-card active" id="label-droidcam">
+                            <input type="radio" name="cameraSource" value="droidcam" checked onchange="toggleInputs()"> DroidCam
+                        </label>
+                        <label class="radio-card" id="label-bridge">
+                            <input type="radio" name="cameraSource" value="bridge" onchange="toggleInputs()"> Smart Connect / Ponte
+                        </label>
+                    </div>
+                    
+                    <div id="camera-configs" style="display: flex; gap: 10px; align-items: center; margin-top: 15px;">
+                        <div id="local-cfg" style="display: none; flex: 1;">
+                            <select id="camera-select" style="width: 80%;"></select>
+                        </div>
+                        <div id="droidcam-cfg" style="display: flex; flex: 1;">
+                            <input type="text" id="droidcam-ip" placeholder="Ex: 192.168.0.2:4747" style="flex: 1;">
+                            <button type="button" onclick="refreshCameraList()" style="padding: 10px;"> ↻ </button>
+                        </div>
+                        <button id="initCamera">Ativar Captura de Vídeo</button>
+                    </div>
+                   
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="capture-grid">
+            <div class="camera-column">
+                <div id="webcam-container">
+                </div>
+                <div id="loading-message" style="display:none;">Sincronizando câmera...</div>
+            </div>
+
+            <div class="controls-column">
+                <div class="settings-grid">
+                    <div>
+                        <label for="fps-input">FPS</label>
+                        <input type="number" id="fps-input" value="10" min="1" max="30">
+                    </div>
+                    <div>
+                        <label for="width-input">Largura (px)</label>
+                        <input type="number" id="width-input" value="400" step="10">
+                    </div>
+                    <div>
+                        <label for="height-input">Altura (px)</label>
+                        <input type="number" id="height-input" value="400" step="10">
+                    </div>
+                </div>
+                 <div id="log" style="margin-top: 15px; font-size: 0.85rem; color: var(--text-muted); background: #1e293b; padding: 15px; border-radius: 10px; min-height: 50px;">Pronto para iniciar.</div>
+                <div class="card" style="padding: 20px;">
+                    <input type="text" id="className" placeholder="Nome do Gesto (ex: abrir_mao)" style="width: 100%; margin-bottom: 15px;">
+                    <div style="display: flex; gap: 10px;">
+                        <button id="startCapture" disabled style="background: var(--accent); box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4); flex: 1;">▶ Gravar</button>
+                        <button id="stopCapture" disabled style="background: #ef4444; box-shadow: 0 10px 15px -3px rgba(239, 68, 68, 0.4); flex: 1;">■ Parar</button>
+                    </div>
+                </div>
+                <div class="card" style="padding: 20px;">
+                    <button id="download" disabled style="width: 100%;">Baixar Dataset (.ZIP)</button>
+                </div>
+                <div id="thumbnails-container"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p><a href="/">← Voltar para Interface Principal</a></p>
+        <p class="school-info">Escola Professor Raldir Cavalcante Bastos</p>
+    </footer>
+</div>
+
+<script src="../libs/camera_manager.js"></script>
+<script src="js/capture.js"></script>
+<script>
+    function toggleInputs() {
+        const source = document.querySelector('input[name="cameraSource"]:checked').value;
+        const droidCamCfg = document.getElementById('droidcam-cfg');
+        const ipInput = document.getElementById('droidcam-ip');
+
+        document.getElementById('local-cfg').style.display = source === 'local' ? 'block' : 'none';
+        droidCamCfg.style.display = (source === 'droidcam' || source === 'bridge') ? 'flex' : 'none';
+        
+        if (source === 'bridge') {
+            ipInput.value = "localhost:5000";
+            ipInput.readOnly = true;
+        } else if (source === 'droidcam') {
+            if (ipInput.value === "localhost:5000") ipInput.value = "";
+            ipInput.readOnly = false;
+        }
+
+        document.getElementById('label-local').classList.toggle('active', source === 'local');
+        document.getElementById('label-droidcam').classList.toggle('active', source === 'droidcam');
+        document.getElementById('label-bridge').classList.toggle('active', source === 'bridge');
+    }
+    toggleInputs(); // Call on page load to set initial state
+</script>
+
+</body>
+</html>

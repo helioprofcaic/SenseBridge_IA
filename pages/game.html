@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedra, Papel, Tesoura • IA</title>
+    <link rel="stylesheet" href="../index.css">
+    <script src="../libs/tf.min.js"></script>
+    <script src="../libs/teachablemachine-image.min.js"></script>
+    <style>
+        .game-panel {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-top: 30px;
+            gap: 20px;
+        }
+        .player-box, .ai-box {
+            flex: 1;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .symbol-display {
+            font-size: 5rem;
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .score {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .result-message {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 20px 0;
+            min-height: 40px;
+        }
+        .countdown {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #fbbf24;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <p class="school-info">Mentes em Código • Projetos Educativos</p>
+        <h1 class="project-title">Pedra, Papel ou Tesoura</h1>
+    </header>
+
+    <main class="card">
+        <div id="setup-area">
+             <div class="controls-group">
+                <div id="camera-selection" class="camera-source-selector">
+                    <label class="radio-card" id="label-local">
+                        <input type="radio" name="cameraSource" value="local" onchange="handleUI()"> Local
+                    </label>
+                    <label class="radio-card active" id="label-droidcam">
+                        <input type="radio" name="cameraSource" value="droidcam" checked onchange="handleUI()"> DroidCam
+                    </label>
+                    <label class="radio-card" id="label-bridge">
+                        <input type="radio" name="cameraSource" value="bridge" onchange="handleUI()"> Smart Connect / Ponte
+                    </label>
+                </div>
+
+                <div id="settings-area" style="margin: 15px 0;">
+                    <div id="local-settings" style="display: none;">
+                        <select id="camera-select" style="margin: 0 10px;"></select>
+                    </div>
+                    <div id="droidcam-settings">
+                        <p id="ip-label" style="font-size: 0.8em; color: var(--text-muted); margin-bottom: 5px;">IP DroidCam:</p>
+                        <input type="text" id="droidcam-ip" placeholder="Ex: 192.168.0.2:4747" style="width: 200px;">
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px; justify-content: center;">
+                    <button type="button" onclick="refreshCameraList()" style="padding: 10px;">↻</button>
+                    <button type="button" id="start-game-btn" onclick="startGame()">Começar Jogo</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-area" style="display: none;">
+            <div class="game-panel">
+                <div class="player-box">
+                    <p>VOCÊ</p>
+                    <div id="webcam-container"></div>
+                    <p id="player-gesture" style="font-weight: bold; margin-top: 10px;">Aguardando...</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <div class="score"><span id="p-score">0</span> x <span id="a-score">0</span></div>
+                    <div id="countdown-display" class="countdown"></div>
+                </div>
+
+                <div class="ai-box">
+                    <p>IA</p>
+                    <div class="symbol-display" id="ai-symbol">❔</div>
+                    <p id="ai-status">Pensando...</p>
+                </div>
+            </div>
+
+            <div id="result" class="result-message">Dê o sinal e clique no botão!</div>
+            <button id="round-btn" onclick="playRound()">JOGAR RODADA!</button>
+        </div>
+
+        <div id="loading-message" style="display: none;">Carregando modelo do jogo...</div>
+    </main>
+
+    <footer class="footer">
+        <p><a href="/">← Voltar para o Dashboard</a></p>
+    </footer>
+</div>
+<script src="../libs/camera_manager.js"></script>
+<script src="js/game.js"></script>
+<script>
+    function handleUI() {
+        const source = document.querySelector('input[name="cameraSource"]:checked').value;
+        const droidCamSettings = document.getElementById('droidcam-settings');
+        const ipLabel = document.getElementById('ip-label');
+        const ipInput = document.getElementById('droidcam-ip');
+
+        document.getElementById('local-settings').style.display = source === 'local' ? 'block' : 'none';
+        droidCamSettings.style.display = (source === 'droidcam' || source === 'bridge') ? 'block' : 'none';
+        
+        if (source === 'bridge') {
+            ipLabel.innerText = "IP Ponte Python:";
+            ipInput.value = "localhost:5000";
+            ipInput.readOnly = true;
+        } else if (source === 'droidcam') {
+            ipLabel.innerText = "IP DroidCam:";
+            if (ipInput.value === "localhost:5000") ipInput.value = "";
+            ipInput.readOnly = false;
+        }
+
+        document.getElementById('label-local').classList.toggle('active', source === 'local');
+        document.getElementById('label-droidcam').classList.toggle('active', source === 'droidcam');
+        document.getElementById('label-bridge').classList.toggle('active', source === 'bridge');
+
+        if (source === 'local') refreshCameraList();
+    }
+    handleUI();
+</script>
+
+</body>
+</html>

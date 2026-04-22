@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentes em Código • Inclusão que Inova</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        
+        <h1 class="project-title">SenseBridge IA</h1>
+        <p class="presentation-info">Inclusão que Inova • Tecnologia Educativa com IA</p>
+    </header>
+
+    <div class="dashboard-grid">
+        <div class="nav-card" onclick="location.href='pages/reconhecimento.html'">
+            <div class="icon">🔍</div>
+            <div>
+                <h3>Reconhecimento</h3>
+                <p>Interface genérica para identificação de gestos treinados.</p>
+            </div>
+        </div>
+
+        <div class="nav-card" onclick="location.href='pages/game.html'">
+            <div class="icon">🎮</div>
+            <div>
+                <h3>Pedra, Papel, Tesoura</h3>
+                <p>Desafie a inteligência artificial em um jogo clássico.</p>
+            </div>
+        </div>
+
+        <div class="nav-card" onclick="location.href='pages/pedagogia.html'">
+            <div class="icon">🧩</div>
+            <div>
+                <h3>Espaço Inclusivo</h3>
+                <p>Atividades interativas adaptadas para adolescentes autistas.</p>
+            </div>
+        </div>
+
+        <div class="nav-card" onclick="location.href='pages/transito.html'">
+            <div class="icon">🚦</div>
+            <div>
+                <h3>Sinais de Trânsito</h3>
+                <p>Aprenda gestos e regras de trânsito de forma lúdica.</p>
+            </div>
+        </div>
+    </div>
+
+    <main class="card" style="margin-top: 50px;">
+        <h3>Administração e Guia</h3>
+        <p style="margin: 15px 0; color: var(--text-muted);">Configure seu modelo, capture novos dados ou consulte os manuais do projeto.</p>
+        <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+             <button onclick="location.href='pages/capture.html'" style="background: var(--accent); box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);">Painel de Captura</button>
+            <button onclick="location.href='docs/viewer.html?file=tutoriais.md'">Manual de Uso</button>
+            <button onclick="location.href='docs/viewer.html?file=proposta_aee.md'">Proposta Pedagógica</button>
+            <button onclick="location.href='docs/viewer.html?file=apps.md'">Catálogo de Aplicações</button>
+            <button onclick="location.href='docs/viewer.html?file=infra.md'">Estrutura Técnica</button>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p class="school-info">Escola Professor Raldir Cavalcante Bastos</p>
+        <p>Projeto Mentes em Código 2026</p>
+    </footer>
+</div>
+
+</body>
+</html>

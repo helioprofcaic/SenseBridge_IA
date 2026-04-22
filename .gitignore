@@ -1,0 +1,23 @@
+# Node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# IDEs
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Model weights (opcional, se forem muito grandes)
+# b:/Dev/SeducTec_app/Olimpíada/Projeto_Abril_Ndiverge/projeto-ia-gestos-offline/model/**/*.bin
